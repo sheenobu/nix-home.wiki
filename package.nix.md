@@ -1,14 +1,14 @@
 ```
 { stdenv, python, fetchFromGitHub }:
 stdenv.mkDerivation rec {
-  version = "0.2.2";
+  version = "0.3.0";
   name = "nix-home-${version}";
 
   src = fetchFromGitHub {
     rev = version;
     repo = "nix-home";
     owner = "sheenobu";
-    sha256 = "09wdw4zddbi8p65mkba6w7awa6rm0dfhvj7miz47xhiw7sz0sqxp";
+    sha256 = "14y116igwag6nfnkb7awpzqirq2fvv5x17x6l1xz8gxf57dylbh5";
   };
 
   patchPhase = ''
