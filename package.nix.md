@@ -8,17 +8,20 @@ stdenv.mkDerivation rec {
     rev = version;
     repo = "nix-home";
     owner = "sheenobu";
-    sha256 = "14y116igwag6nfnkb7awpzqirq2fvv5x17x6l1xz8gxf57dylbh5";
+    sha256 = "02mdc9jszsz4acwwndb14fgnyz5f8cq1h08s3dgb9inldm49cyzm";
   };
 
   patchPhase = ''
     substituteInPlace nix-home --replace "NIXHOME" "$out/nix/lib"
+    substituteInPlace nix-home-build --replace "NIXHOME" "$out/nix/lib"
   '';
 
   installPhase = ''
     # install binary
     mkdir -p $out/bin
     cp nix-home $out/bin
+    cp nix-home-build $out/bin
+    chmod +x $out/bin/nix-home-build
     chmod +x $out/bin/nix-home
 
     # install nix-home lib
