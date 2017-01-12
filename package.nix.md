@@ -1,7 +1,7 @@
 ```
 { stdenv, python, fetchFromGitHub }:
 stdenv.mkDerivation rec {
-  version = "0.3.0";
+  version = "0.3.1";
   name = "nix-home-${version}";
 
   src = fetchFromGitHub {
