@@ -13,15 +13,15 @@ stdenv.mkDerivation rec {
 
   patchPhase = ''
     substituteInPlace nix-home --replace "NIXHOME" "$out/nix/lib"
-    substituteInPlace nix-home-build --replace "NIXHOME" "$out/nix/lib"
+    substituteInPlace nix-build-home --replace "NIXHOME" "$out/nix/lib"
   '';
 
   installPhase = ''
     # install binary
     mkdir -p $out/bin
     cp nix-home $out/bin
-    cp nix-home-build $out/bin
-    chmod +x $out/bin/nix-home-build
+    cp nix-build-home $out/bin
+    chmod +x $out/bin/nix-build-home
     chmod +x $out/bin/nix-home
 
     # install nix-home lib
